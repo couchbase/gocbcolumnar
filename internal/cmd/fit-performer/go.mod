@@ -11,9 +11,10 @@ require (
 )
 
 require (
-	github.com/couchbase/gocbcore/v10 v10.6.0 // indirect
+	github.com/coder/websocket v1.8.15 // indirect
+	github.com/couchbase/gocbcore/v10 v10.10.1-0.20261201121047-a81da2a7d381 // indirect
 	github.com/couchbaselabs/gocbconnstr v1.0.5 // indirect
-	github.com/golang/snappy v0.0.4 // indirect
+	github.com/golang/snappy v1.0.0 // indirect
 	golang.org/x/net v0.57.0 // indirect
 	golang.org/x/sys v0.47.0 // indirect
 	golang.org/x/text v0.40.0 // indirect

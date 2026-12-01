@@ -1,5 +1,7 @@
 package cbcolumnar
 
+import "strings"
+
 const (
 	versionStr = "v1.0.0"
 )
@@ -11,5 +13,5 @@ func Version() string {
 
 // Identifier returns a string representation of the current SDK identifier.
 func Identifier() string {
-	return "gocb-columnar/" + versionStr
+	return "gocb-columnar/" + strings.TrimPrefix(versionStr, "v")
 }
