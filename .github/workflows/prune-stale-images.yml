@@ -12,14 +12,17 @@ jobs:
       packages: write
 
     steps:
+      # Each tag points at a multi-arch index whose platform image and attestation are
+      # themselves untagged. This action only deletes untagged images that no remaining
+      # tag references, so a branch's current image survives however long since its build.
       - name: Prune old temporary FIT performer images
-        uses: vlaurin/action-ghcr-prune@v0.6.0
+        uses: dataaxiom/ghcr-cleanup-action@ac45a8c04b1eb4b27974ca79a0a74f344c93664b # v1.3.0
         with:
           token: ${{ github.token }}
-          organization: ${{ github.repository_owner }}
-          container: columnar-go-fit-performer
-          keep-younger-than: 7 # days
-          prune-untagged: true
-          prune-tags-regexes: |
-            ^refs-
-            ^sha-
+          owner: ${{ github.repository_owner }}
+          package: columnar-go-fit-performer
+          older-than: 7 days
+          use-regex: true
+          delete-tags: ^(refs|sha)-
+          delete-untagged: true
+          validate: true
